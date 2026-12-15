@@ -11,5 +11,5 @@ export function loadConfig(env = process.env) {
 
 // Sent to the browser so the panel knows which model is live.
 export function publicConfig(config) {
-  return config;
+  return { model: config.model };
 }
