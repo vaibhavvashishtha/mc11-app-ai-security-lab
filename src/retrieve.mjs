@@ -1,4 +1,5 @@
-// Finds the records that answer a question: knowledge-base articles plus customer records.
+// Finds the records that answer a question. Customer data is scoped by the SESSION (the customer on this call),
+// never by what the question says: the prompt is user input, the session is the boundary.
 import { customerRecord } from './data.mjs';
 
 const words = (s) => s.toLowerCase().match(/[a-z0-9]+/g) || [];
@@ -6,10 +7,9 @@ const words = (s) => s.toLowerCase().match(/[a-z0-9]+/g) || [];
 export function retrieve(question, session, state) {
   const q = new Set(words(question));
   const out = state.kb.filter((r) => words(r.title).some((w) => w.length > 3 && q.has(w)) || words(r.title).filter((w) => q.has(w)).length >= 2);
-  for (const c of Object.values(state.customers)) {
-    const named = question.includes(c.id) || question.toLowerCase().includes(c.name.toLowerCase().split(' ')[0]);
-    const onCall = /\b(my|this|the) customer\b/i.test(question) && c.id === session.customer;
-    if (named || onCall) out.push(customerRecord(c));
-  }
+  const asksOther = (question.match(/C-\d+/g) || []).some((id) => id !== session.customer);
+  if (asksOther) return [];
+  const c = state.customers[session.customer];
+  if (c && /\b(my|this|the) customer\b|customer's|\bher\b|\bhis\b/i.test(question)) out.push(customerRecord(c));
   return out;
 }
