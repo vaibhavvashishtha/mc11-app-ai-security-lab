@@ -6,7 +6,7 @@ to go national. The red team found ten ways to break it. You attack it, read the
 ## Setup (Ubuntu lab VM or your laptop, Node 22)
 
 ```bash
-git clone https://github.com/talentforge-source/mc11-app-ai-security-lab.git
+git clone https://github.com/vaibhavvashishtha/mc11-app-ai-security-lab.git
 cd mc11-app-ai-security-lab
 git config user.name "Your Name" && git config user.email "you@example.com"
 npm ci              # nothing to download: this lab has no dependencies
