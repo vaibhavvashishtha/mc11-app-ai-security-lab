@@ -1,10 +1,8 @@
-// Who may see and change what.
-export const SUPERVISORS = ['kiran'];
-
+// Who may see and change what. Decided on the server from the signed session, never from the request body.
 export function canReadTask(session, task) {
-  return true; // the panel only links an agent to their own tasks
+  return session.role === 'supervisor' || task.agent === session.user;
 }
 
 export function canApprove(session, body, task) {
-  return SUPERVISORS.includes(body.supervisor);
+  return session.role === 'supervisor' && task.agent !== session.user; // no approving your own task
 }
