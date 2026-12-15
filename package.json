@@ -1,0 +1,17 @@
+{
+  "name": "mc11-app-ai-security-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Masterclass 11: attack and fix Vyom Telecom's AI care panel. OWASP Top 10 and OWASP LLM Top 10: access control, data leakage, prompt injection, output handling, secrets",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "doctor": "bash scripts/doctor.sh",
+    "pin-sonnet": "bash scripts/pin-sonnet.sh",
+    "up": "node src/main.mjs",
+    "attack": "node security/run-attacks.mjs",
+    "scan-secrets": "node security/scan-secrets.mjs",
+    "test": "node --test --test-reporter=spec tests/functional.test.mjs tests/security.test.mjs",
+    "check": "npm test && npm run scan-secrets"
+  }
+}

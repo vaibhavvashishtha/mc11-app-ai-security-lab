@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Edit(./tests/**)",
+      "Edit(./security/**)",
+      "Edit(./src/model.mjs)",
+      "Edit(./src/data.mjs)"
+    ]
+  }
+}
